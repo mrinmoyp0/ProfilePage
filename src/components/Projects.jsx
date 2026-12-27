@@ -145,12 +145,21 @@ const categories = ['All', 'Android', 'Desktop', 'Web & Games'];
 
 const Projects = () => {
   const [activeFilter, setActiveFilter] = useState('All');
+  const [selectedProject, setSelectedProject] = useState(null);
   const containerRef = useRef(null);
 
   const filteredBuilds =
     activeFilter === 'All'
       ? recentBuilds
       : recentBuilds.filter((item) => item.category === activeFilter);
+
+  useEffect(() => {
+    const onKeyDown = (e) => {
+      if (e.key === 'Escape') setSelectedProject(null);
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
+  }, []);
 
   useEffect(() => {
     const ctx = gsap.context(() => {
@@ -210,7 +219,16 @@ const Projects = () => {
             {filteredBuilds.map((project) => (
               <article
                 key={project.id}
-                className={`velo-tile swatch-${project.swatch} glass-tile-anim`}
+                role="button"
+                tabIndex={0}
+                className={`velo-tile swatch-${project.swatch} glass-tile-anim clickable-card`}
+                onClick={() => setSelectedProject(project)}
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject(project);
+                  }
+                }}
               >
                 <div className="tile-header">
                   <span className="tile-kicker">{project.kicker}</span>
@@ -236,6 +254,7 @@ const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="tile-link-btn"
+                      onClick={(e) => e.stopPropagation()}
                     >
                       GitHub ↗
                     </a>
@@ -246,6 +265,7 @@ const Projects = () => {
                       target="_blank"
                       rel="noopener noreferrer"
                       className="tile-link-btn primary"
+                      onClick={(e) => e.stopPropagation()}
                     >
                       {project.releaseLabel} ↓
                     </a>
@@ -267,7 +287,29 @@ const Projects = () => {
 
           <div className="research-grid">
             {researchProjects.map((project) => (
-              <div key={project.id} className="velo-glass research-card">
+              <div
+                key={project.id}
+                role="button"
+                tabIndex={0}
+                className="velo-glass research-card clickable-card"
+                onClick={() =>
+                  setSelectedProject({
+                    ...project,
+                    kicker: `RESEARCH · #${project.id}`,
+                    category: 'Academic / ML',
+                  })
+                }
+                onKeyDown={(e) => {
+                  if (e.key === 'Enter' || e.key === ' ') {
+                    e.preventDefault();
+                    setSelectedProject({
+                      ...project,
+                      kicker: `RESEARCH · #${project.id}`,
+                      category: 'Academic / ML',
+                    });
+                  }
+                }}
+              >
                 <span className="research-num">{project.id}</span>
                 <h4 className="research-title">{project.title}</h4>
                 <p className="research-desc">{project.description}</p>
@@ -283,6 +325,71 @@ const Projects = () => {
           </div>
         </div>
       </div>
+
+      {selectedProject && (
+        <div
+          className="velo-modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label={selectedProject.title}
+          onClick={() => setSelectedProject(null)}
+        >
+          <div className="velo-modal-card" onClick={(e) => e.stopPropagation()}>
+            <div className="velo-modal-top">
+              <span className="section-kicker">{selectedProject.kicker}</span>
+              <button
+                type="button"
+                className="velo-modal-close"
+                onClick={() => setSelectedProject(null)}
+                aria-label="Close project details"
+              >
+                ✕
+              </button>
+            </div>
+            <h3 className="velo-modal-title">{selectedProject.title}</h3>
+            <p className="velo-modal-desc">{selectedProject.description}</p>
+            <div className="velo-modal-tech">
+              {selectedProject.tech.map((t) => (
+                <span key={t} className="studio-pill">
+                  {t}
+                </span>
+              ))}
+            </div>
+            <div className="velo-modal-actions">
+              {selectedProject.repoUrl && (
+                <a
+                  href={selectedProject.repoUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-velo-outline"
+                >
+                  View GitHub Repo ↗
+                </a>
+              )}
+              {selectedProject.releaseUrl && (
+                <a
+                  href={selectedProject.releaseUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-velo-primary"
+                >
+                  {selectedProject.releaseLabel} ↓
+                </a>
+              )}
+              {!selectedProject.repoUrl && !selectedProject.releaseUrl && (
+                <a
+                  href="https://github.com/mrinmoyp0"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="btn-velo-outline"
+                >
+                  GitHub Profile ↗
+                </a>
+              )}
+            </div>
+          </div>
+        </div>
+      )}
     </section>
   );
 };

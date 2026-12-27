@@ -343,3 +343,86 @@
   border: 1px solid var(--pill-border);
   color: var(--text-secondary);
 }
+
+.clickable-card {
+  cursor: pointer;
+}
+
+/* VeloBrowser Liquid Glass Project Detail Modal */
+.velo-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(10, 10, 12, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+  z-index: 2000;
+}
+
+.velo-modal-card {
+  width: min(520px, 100%);
+  background: var(--card-surface);
+  backdrop-filter: blur(28px) saturate(165%);
+  -webkit-backdrop-filter: blur(28px) saturate(165%);
+  border: 1.5px solid var(--border-col);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.28);
+  border-radius: 16px;
+  padding: 26px;
+  color: var(--text-primary);
+}
+
+.velo-modal-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 8px;
+}
+
+.velo-modal-close {
+  background: var(--input-bg);
+  border: 1px solid var(--border-col);
+  color: var(--text-primary);
+  width: 30px;
+  height: 30px;
+  border-radius: 4px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.velo-modal-close:hover {
+  border-color: var(--highlight);
+}
+
+.velo-modal-title {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.02;
+  margin-bottom: 12px;
+}
+
+.velo-modal-desc {
+  font-size: 14.5px;
+  line-height: 1.65;
+  color: var(--text-secondary);
+  margin-bottom: 16px;
+}
+
+.velo-modal-tech {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 22px;
+}
+
+.velo-modal-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
