@@ -8,6 +8,8 @@ gsap.registerPlugin(ScrollTrigger);
 const recentBuilds = [
   {
     id: 'velobrowser',
+    repoName: 'VeloBrowser',
+    kickerPrefix: 'WINDOWS',
     kicker: 'WINDOWS · v1.1.0',
     title: 'VeloBrowser',
     category: 'Desktop',
@@ -21,6 +23,8 @@ const recentBuilds = [
   },
   {
     id: 'veloide',
+    repoName: 'VeloIDE',
+    kickerPrefix: 'ANDROID IDE',
     kicker: 'ANDROID IDE · v1.0.3',
     title: 'VeloIDE',
     category: 'Android',
@@ -34,6 +38,8 @@ const recentBuilds = [
   },
   {
     id: 'slatenote',
+    repoName: 'SlateNote',
+    kickerPrefix: 'TABLET INK',
     kicker: 'TABLET INK · v2.4.1',
     title: 'SlateNote',
     category: 'Android',
@@ -47,6 +53,8 @@ const recentBuilds = [
   },
   {
     id: 'geolens',
+    repoName: 'GeoLens',
+    kickerPrefix: 'GPS CAMERA',
     kicker: 'GPS CAMERA · v1.7.1',
     title: 'GeoLens',
     category: 'Android',
@@ -143,15 +151,88 @@ const researchProjects = [
 
 const categories = ['All', 'Android', 'Desktop', 'Web & Games'];
 
+const RELEASE_CACHE_KEY = 'velo_profile_gh_releases_v1';
+const RELEASE_CACHE_TTL_MS = 10 * 60 * 1000;
+
 const Projects = () => {
+  const [builds, setBuilds] = useState(recentBuilds);
   const [activeFilter, setActiveFilter] = useState('All');
   const [selectedProject, setSelectedProject] = useState(null);
   const containerRef = useRef(null);
 
   const filteredBuilds =
     activeFilter === 'All'
-      ? recentBuilds
-      : recentBuilds.filter((item) => item.category === activeFilter);
+      ? builds
+      : builds.filter((item) => item.category === activeFilter);
+
+  useEffect(() => {
+    let cancelled = false;
+
+    const applyReleaseMap = (releaseMap) => {
+      if (cancelled || !releaseMap) return;
+      setBuilds((prev) =>
+        prev.map((item) => {
+          const info = item.repoName ? releaseMap[item.repoName] : null;
+          if (!info?.tag) return item;
+          return {
+            ...item,
+            kicker: `${item.kickerPrefix} · ${info.tag}`,
+            releaseUrl: info.url || item.releaseUrl,
+          };
+        })
+      );
+    };
+
+    const loadLatestReleases = async () => {
+      try {
+        const cachedRaw = sessionStorage.getItem(RELEASE_CACHE_KEY);
+        if (cachedRaw) {
+          const cached = JSON.parse(cachedRaw);
+          if (Date.now() - cached.ts < RELEASE_CACHE_TTL_MS) {
+            applyReleaseMap(cached.data);
+            return;
+          }
+        }
+      } catch {
+        // ignore storage errors
+      }
+
+      const repos = recentBuilds.filter((b) => b.repoName).map((b) => b.repoName);
+      const entries = await Promise.all(
+        repos.map(async (repo) => {
+          try {
+            const res = await fetch(
+              `https://api.github.com/repos/mrinmoyp0/${repo}/releases/latest`,
+              { headers: { Accept: 'application/vnd.github+json' } }
+            );
+            if (!res.ok) return [repo, null];
+            const data = await res.json();
+            return [repo, { tag: data.tag_name, url: data.html_url }];
+          } catch {
+            return [repo, null];
+          }
+        })
+      );
+
+      const releaseMap = Object.fromEntries(entries.filter(([, v]) => v !== null));
+      if (Object.keys(releaseMap).length > 0) {
+        applyReleaseMap(releaseMap);
+        try {
+          sessionStorage.setItem(
+            RELEASE_CACHE_KEY,
+            JSON.stringify({ ts: Date.now(), data: releaseMap })
+          );
+        } catch {
+          // ignore storage errors
+        }
+      }
+    };
+
+    loadLatestReleases();
+    return () => {
+      cancelled = true;
+    };
+  }, []);
 
   useEffect(() => {
     const onKeyDown = (e) => {
