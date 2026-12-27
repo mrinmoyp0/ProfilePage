@@ -1,93 +1,286 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import './Projects.css';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const projectsData = [
+const recentBuilds = [
   {
-    id: 1,
-    title: 'Algorithm for Resource Allocation in Ultra-Dense Networks',
-    description: 'Designed and implemented a novel algorithm using Deep Q-Network (DQN), Federated Learning and Game Theory to optimize resource allocation, improving QoE compared to traditional algorithms.',
-    tech: ['Python', 'DQN', 'Federated Learning', 'Game Theory'],
-    variant: 'purple-cyan'
+    id: 'velobrowser',
+    kicker: 'WINDOWS · v1.1.0',
+    title: 'VeloBrowser',
+    category: 'Desktop',
+    swatch: 'vermilion',
+    description:
+      'Lightweight native Windows browser (.NET 10 WPF + WebView2) with tab sleep, ad/popup blocking, custom DoH DNS, search engine switching, and incognito mode.',
+    tech: ['.NET 10', 'WPF', 'WebView2', 'C#'],
+    repoUrl: 'https://github.com/mrinmoyp0/VeloBrowser',
+    releaseUrl: 'https://github.com/mrinmoyp0/VeloBrowser/releases/tag/v1.1.0',
+    releaseLabel: 'Download .EXE',
   },
   {
-    id: 2,
-    title: 'Routing Protocol with Explainable AI for WSN',
-    description: 'Developed a secure and energy-efficient routing protocol for Wireless Sensor Networks; integrated Explainable AI to increase trustworthiness and performance.',
-    tech: ['Python', 'Machine Learning', 'XAI', 'WSN'],
-    variant: 'pink-purple'
+    id: 'veloide',
+    kicker: 'ANDROID IDE · v1.0.3',
+    title: 'VeloIDE',
+    category: 'Android',
+    swatch: 'indigo',
+    description:
+      'Adaptive Android tablet & phone IDE with VeloBrowser Liquid-Glass UI, on-demand downloadable language runtimes, stylus/Jetpack Ink coding, and terminal + graphical output.',
+    tech: ['Kotlin', 'Jetpack Compose', 'Jetpack Ink', 'Android'],
+    repoUrl: 'https://github.com/mrinmoyp0/VeloIDE',
+    releaseUrl: 'https://github.com/mrinmoyp0/VeloIDE/releases/tag/v1.0.3',
+    releaseLabel: 'Download .APK',
   },
   {
-    id: 3,
-    title: 'Population Data Analysis and Visualization',
-    description: 'Analyzed large-scale population datasets using Python libraries such as Pandas and NumPy, created interactive visualizations with Matplotlib and Seaborn.',
-    tech: ['Python', 'Pandas', 'NumPy', 'Matplotlib', 'Seaborn'],
-    variant: 'cyan-emerald'
+    id: 'slatenote',
+    kicker: 'TABLET INK · v2.4.1',
+    title: 'SlateNote',
+    category: 'Android',
+    swatch: 'emerald',
+    description:
+      'Android tablet note-taking app engineered for Moto Pad 70 Pro & Moto Pen Pro, powered by Jetpack Ink low-latency rendering and a clean VeloBrowser home layout.',
+    tech: ['Kotlin', 'Jetpack Ink', 'Compose', 'Low-Latency'],
+    repoUrl: 'https://github.com/mrinmoyp0/SlateNote',
+    releaseUrl: 'https://github.com/mrinmoyp0/SlateNote/releases/tag/v2.4.1',
+    releaseLabel: 'Download .APK',
   },
   {
-    id: 4,
-    title: 'Full-Stack Music Player',
-    description: 'Built a responsive, full-stack music player with playlist management and user authentication.',
-    tech: ['HTML', 'CSS', 'JavaScript', 'PHP', 'SQL'],
-    variant: 'amber-pink'
-  }
+    id: 'geolens',
+    kicker: 'GPS CAMERA · v1.7.1',
+    title: 'GeoLens',
+    category: 'Android',
+    swatch: 'amber',
+    description:
+      'Native Android GPS Map Camera built with CameraX/Camera2, Fused GPS, live satellite map overlay, and real-time EXIF & video coordinate stamping (iOS build also available).',
+    tech: ['Kotlin', 'CameraX', 'Fused GPS', 'EXIF'],
+    repoUrl: 'https://github.com/mrinmoyp0/GeoLens',
+    releaseUrl: 'https://github.com/mrinmoyp0/GeoLens/releases/tag/v1.7.1',
+    releaseLabel: 'Download .APK',
+  },
+  {
+    id: 'leafdesk',
+    kicker: 'LATEX IDE · v3.0.1',
+    title: 'LeafDesk',
+    category: 'Desktop',
+    swatch: 'espresso',
+    description:
+      'Windows-native collaborative LaTeX IDE with real-time CRDT editing, native TeX compilation, SyncTeX, inline comments, track changes, and peer-to-peer internet sharing.',
+    tech: ['Electron', 'TypeScript', 'CRDT', 'SyncTeX'],
+    repoUrl: null,
+    releaseUrl: null,
+    statusLabel: 'Desktop Build',
+  },
+  {
+    id: 'socialdock',
+    kicker: 'WINDOWS APP · v1.1.0',
+    title: 'SocialDock',
+    category: 'Desktop',
+    swatch: 'rose',
+    description:
+      'Unified Windows desktop client for Facebook, Instagram, and WhatsApp featuring instant icon switching and an Android-style mobile viewport mode.',
+    tech: ['Electron', 'TypeScript', 'Vitest'],
+    repoUrl: null,
+    releaseUrl: null,
+    statusLabel: 'Desktop Build',
+  },
+  {
+    id: 'offline-ludo',
+    kicker: 'STREAMLIT GAME',
+    title: 'Offline Ludo',
+    category: 'Web & Games',
+    swatch: 'vermilion',
+    description:
+      'Interactive offline Ludo board game built with Streamlit and custom HTML/CSS/JS board and 3D dice cube components.',
+    tech: ['Python', 'Streamlit', 'Custom JS'],
+    repoUrl: 'https://github.com/mrinmoyp0/offline-ludo-streamlit',
+    releaseUrl: null,
+  },
+  {
+    id: 'playground-chess',
+    kicker: 'STREAMLIT GAME',
+    title: 'Chess Playground',
+    category: 'Web & Games',
+    swatch: 'emerald',
+    description:
+      'Interactive Streamlit playground featuring a custom-built chess board component with responsive move handling and tests.',
+    tech: ['Python', 'Streamlit', 'Pytest'],
+    repoUrl: 'https://github.com/mrinmoyp0/Playground',
+    releaseUrl: null,
+  },
 ];
 
+const researchProjects = [
+  {
+    id: '01',
+    title: 'Resource Allocation in Ultra-Dense Networks',
+    description:
+      'Designed and implemented a novel algorithm using Deep Q-Network (DQN), Federated Learning, and Game Theory to optimize resource allocation and improve QoE.',
+    tech: ['Python', 'DQN', 'Federated Learning', 'Game Theory'],
+  },
+  {
+    id: '02',
+    title: 'Explainable AI Routing Protocol for WSN',
+    description:
+      'Developed a secure and energy-efficient routing protocol for Wireless Sensor Networks with Explainable AI integration for trustworthiness.',
+    tech: ['Python', 'Machine Learning', 'XAI', 'WSN'],
+  },
+  {
+    id: '03',
+    title: 'Population Data Analysis & Visualization',
+    description:
+      'Analyzed large-scale population datasets using Pandas and NumPy, and built interactive visualizations with Matplotlib and Seaborn.',
+    tech: ['Python', 'Pandas', 'NumPy', 'Seaborn'],
+  },
+  {
+    id: '04',
+    title: 'Full-Stack Music Player',
+    description:
+      'Built a responsive full-stack music player with playlist management and user authentication.',
+    tech: ['HTML', 'CSS', 'JavaScript', 'PHP', 'SQL'],
+  },
+];
+
+const categories = ['All', 'Android', 'Desktop', 'Web & Games'];
+
 const Projects = () => {
+  const [activeFilter, setActiveFilter] = useState('All');
   const containerRef = useRef(null);
-  const cardsRef = useRef([]);
+
+  const filteredBuilds =
+    activeFilter === 'All'
+      ? recentBuilds
+      : recentBuilds.filter((item) => item.category === activeFilter);
 
   useEffect(() => {
-    const cards = cardsRef.current;
-    
-    gsap.fromTo(cards, 
-      { y: 80, opacity: 0 },
-      {
-        y: 0,
-        opacity: 1,
-        stagger: 0.15,
-        duration: 0.8,
-        ease: 'power3.out',
-        scrollTrigger: {
-          trigger: containerRef.current,
-          start: 'top 80%',
+    const ctx = gsap.context(() => {
+      gsap.fromTo(
+        '.glass-tile-anim',
+        { y: 24, opacity: 0 },
+        {
+          y: 0,
+          opacity: 1,
+          stagger: 0.06,
+          duration: 0.55,
+          ease: 'power3.out',
+          scrollTrigger: {
+            trigger: '.glass-stage',
+            start: 'top 85%',
+          },
         }
-      }
-    );
+      );
+    }, containerRef);
 
-    return () => {
-      ScrollTrigger.getAll().forEach(t => t.kill());
-    };
+    return () => ctx.revert();
   }, []);
 
   return (
-    <section id="projects" className="projects-section" ref={containerRef}>
-      <div className="projects-container">
-        <div className="section-header">
-          <p className="subtitle">Things I've built</p>
-          <h2 className="title">Projects</h2>
+    <section id="projects" className="projects-section section" ref={containerRef}>
+      <div className="container">
+        <div className="projects-top-bar">
+          <div>
+            <p className="section-kicker">[ RECENT BUILDS &amp; RELEASES ]</p>
+            <h2 className="section-title">Featured Projects</h2>
+          </div>
+
+          <div className="filter-pills" role="tablist" aria-label="Filter projects">
+            {categories.map((cat) => (
+              <button
+                key={cat}
+                type="button"
+                role="tab"
+                aria-selected={activeFilter === cat}
+                className={`filter-pill ${activeFilter === cat ? 'active' : ''}`}
+                onClick={() => setActiveFilter(cat)}
+              >
+                {cat}
+              </button>
+            ))}
+          </div>
         </div>
-        
-        <div className="projects-grid">
-          {projectsData.map((project, index) => (
-            <div 
-              key={project.id} 
-              className={`project-card border-${project.variant}`}
-              ref={el => cardsRef.current[index] = el}
-            >
-              <div className="project-number">0{project.id}</div>
-              <h3 className="project-title">{project.title}</h3>
-              <p className="project-description">{project.description}</p>
-              <div className="project-tech">
-                {project.tech.map(t => (
-                  <span key={t} className="tech-pill">{t}</span>
-                ))}
+
+        <div className="glass-stage">
+          <div className="ambient-orbs" aria-hidden="true">
+            <div className="ambient-orb orb-vermilion" />
+            <div className="ambient-orb orb-emerald" />
+            <div className="ambient-orb orb-indigo" />
+          </div>
+
+          <div className="tiles-grid">
+            {filteredBuilds.map((project) => (
+              <article
+                key={project.id}
+                className={`velo-tile swatch-${project.swatch} glass-tile-anim`}
+              >
+                <div className="tile-header">
+                  <span className="tile-kicker">{project.kicker}</span>
+                  <span className="tile-cat">{project.category}</span>
+                </div>
+
+                <div className="tile-body">
+                  <h3 className="tile-title">{project.title}</h3>
+                  <p className="tile-desc">{project.description}</p>
+                  <div className="tile-tech-row">
+                    {project.tech.map((t) => (
+                      <span key={t} className="tile-tech-chip">
+                        {t}
+                      </span>
+                    ))}
+                  </div>
+                </div>
+
+                <div className="tile-actions">
+                  {project.repoUrl && (
+                    <a
+                      href={project.repoUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tile-link-btn"
+                    >
+                      GitHub ↗
+                    </a>
+                  )}
+                  {project.releaseUrl && (
+                    <a
+                      href={project.releaseUrl}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="tile-link-btn primary"
+                    >
+                      {project.releaseLabel} ↓
+                    </a>
+                  )}
+                  {!project.repoUrl && !project.releaseUrl && (
+                    <span className="tile-status-badge">{project.statusLabel}</span>
+                  )}
+                </div>
+              </article>
+            ))}
+          </div>
+        </div>
+
+        <div className="research-subblock">
+          <div className="research-header">
+            <p className="section-kicker">[ ACADEMIC &amp; ML SYSTEMS ]</p>
+            <h3 className="research-heading">Research &amp; Earlier Projects</h3>
+          </div>
+
+          <div className="research-grid">
+            {researchProjects.map((project) => (
+              <div key={project.id} className="velo-glass research-card">
+                <span className="research-num">{project.id}</span>
+                <h4 className="research-title">{project.title}</h4>
+                <p className="research-desc">{project.description}</p>
+                <div className="research-tech">
+                  {project.tech.map((t) => (
+                    <span key={t} className="studio-pill">
+                      {t}
+                    </span>
+                  ))}
+                </div>
               </div>
-            </div>
-          ))}
+            ))}
+          </div>
         </div>
       </div>
     </section>

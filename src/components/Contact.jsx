@@ -11,14 +11,14 @@ const Contact = () => {
   useEffect(() => {
     const ctx = gsap.context(() => {
       gsap.from('.contact-card-wrapper', {
-        scale: 0.9,
+        y: 24,
         opacity: 0,
-        duration: 1,
+        duration: 0.7,
         ease: 'power3.out',
         scrollTrigger: {
           trigger: '.contact-card-wrapper',
           start: 'top 85%',
-        }
+        },
       });
     }, sectionRef);
 
@@ -29,34 +29,54 @@ const Contact = () => {
     <section id="contact" className="contact-section" ref={sectionRef}>
       <div className="container">
         <div className="section-header">
+          <p className="section-kicker">[ CONNECT ]</p>
           <h2 className="title gradient-text">Get In Touch</h2>
-          <p className="subtitle">Let's work together</p>
+          <p className="subtitle">Let&apos;s build something together</p>
         </div>
 
         <div className="contact-card-wrapper">
-          <div className="contact-card">
+          <div className="contact-card velo-glass">
             <p className="contact-message">
-              I'm currently looking for new opportunities. Whether you have a question or just want to say hi, feel free to reach out!
+              I&apos;m open to software engineering, mobile/desktop systems, and ML research opportunities. Reach out via email or explore my code on GitHub.
             </p>
-            
+
             <div className="contact-info">
               <a href="mailto:mrinmoypathak159@gmail.com" className="contact-item">
-                <span className="icon">📧</span>
+                <span className="contact-tag">EMAIL</span>
                 <span>mrinmoypathak159@gmail.com</span>
               </a>
+              <a
+                href="https://github.com/mrinmoyp0"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="contact-item"
+              >
+                <span className="contact-tag">GITHUB</span>
+                <span>github.com/mrinmoyp0 ↗</span>
+              </a>
               <div className="contact-item">
-                <span className="icon">📱</span>
+                <span className="contact-tag">PHONE</span>
                 <span>6000065764</span>
               </div>
               <div className="contact-item">
-                <span className="icon">📍</span>
+                <span className="contact-tag">LOC</span>
                 <span>Assam, India</span>
               </div>
             </div>
 
-            <a href="mailto:mrinmoypathak159@gmail.com" className="btn-primary">
-              Send Email
-            </a>
+            <div className="contact-cta-row">
+              <a href="mailto:mrinmoypathak159@gmail.com" className="btn-velo-primary">
+                Send Email ↗
+              </a>
+              <a
+                href="https://github.com/mrinmoyp0?tab=repositories"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="btn-velo-outline"
+              >
+                Browse Repositories ↗
+              </a>
+            </div>
           </div>
         </div>
       </div>

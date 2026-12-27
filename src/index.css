@@ -1,21 +1,93 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+:root,
+[data-theme="bone"] {
+  --surface: #F4F3EE;
+  --accent-start: #F4F3EE;
+  --accent-mid: #EFECE3;
+  --accent-end: #F8DFD4;
+  --card-surface: rgba(250, 249, 245, 0.82);
+  --card-surface-hover: rgba(255, 255, 255, 0.92);
+  --input-bg: rgba(255, 255, 255, 0.78);
+  --border-col: #C9C5B8;
+  --border-strong: #181818;
+  --text-primary: #111111;
+  --text-secondary: #44403C;
+  --text-muted: #57534E;
 
-:root {
-  --bg-color: #050510;
-  --text-primary: #ffffff;
-  --text-secondary: rgba(255, 255, 255, 0.7);
-  --text-muted: rgba(255, 255, 255, 0.4);
-  
-  --glass-bg: rgba(255, 255, 255, 0.05);
-  --glass-border: rgba(255, 255, 255, 0.12);
-  --glass-highlight: linear-gradient(180deg, rgba(255, 255, 255, 0.08) 0%, transparent 50%);
-  --glass-shadow: 0 8px 32px rgba(0, 0, 0, 0.3), inset 0 1px 0 rgba(255, 255, 255, 0.1);
-  --glass-radius: 24px;
-  
-  --accent-purple: #7c3aed;
-  --accent-cyan: #06b6d4;
-  --accent-pink: #f472b6;
-  --accent-emerald: #34d399;
+  --highlight: #F24E1E;
+  --highlight-end: #EA580C;
+  --emerald: #1D9E4A;
+  --emerald-end: #0D9488;
+  --indigo: #4F46E5;
+  --amber: #D97706;
+  --crimson: #E11D48;
+
+  --wordmark-gradient: linear-gradient(106deg, #0D0D0D 0%, #1C1917 38%, #F24E1E 76%, #EA580C 100%);
+  --bg-gradient:
+    radial-gradient(circle at 84% 12%, rgba(242, 78, 30, 0.19), transparent 44%),
+    radial-gradient(circle at 12% 48%, rgba(29, 158, 74, 0.11), transparent 44%),
+    radial-gradient(circle at 86% 84%, rgba(242, 78, 30, 0.13), transparent 46%),
+    linear-gradient(135deg, #F4F3EE 0%, #EFECE3 50%, #F8DFD4 100%);
+
+  --glass-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.75),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.05),
+    0 12px 32px rgba(17, 17, 17, 0.08);
+  --glass-shadow-hover:
+    inset 0 2px 2px rgba(255, 255, 255, 0.85),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.06),
+    0 18px 40px rgba(17, 17, 17, 0.14);
+
+  --nav-bg: rgba(244, 243, 238, 0.78);
+  --pill-bg: rgba(17, 17, 17, 0.05);
+  --pill-border: rgba(24, 24, 24, 0.16);
+  --track-bg: rgba(17, 17, 17, 0.09);
+
+  --font-display: "Bahnschrift Condensed", "Oswald", "Arial Narrow", "Segoe UI", sans-serif;
+  --font-sans: "Segoe UI Variable", "Segoe UI", "Inter", system-ui, -apple-system, sans-serif;
+}
+
+[data-theme="noir"] {
+  --surface: #0E0E10;
+  --accent-start: #0B0B0C;
+  --accent-mid: #1D1310;
+  --accent-end: #43170B;
+  --card-surface: rgba(24, 21, 20, 0.78);
+  --card-surface-hover: rgba(34, 28, 26, 0.88);
+  --input-bg: rgba(255, 255, 255, 0.07);
+  --border-col: rgba(244, 243, 238, 0.22);
+  --border-strong: rgba(244, 243, 238, 0.34);
+  --text-primary: #F4F3EE;
+  --text-secondary: #D6D3D1;
+  --text-muted: #A8A29E;
+
+  --highlight: #F24E1E;
+  --highlight-end: #F59E0B;
+  --emerald: #1D9E4A;
+  --emerald-end: #0D9488;
+  --indigo: #6366F1;
+  --amber: #F59E0B;
+  --crimson: #FB7185;
+
+  --wordmark-gradient: linear-gradient(106deg, #F4F3EE 0%, #F4F3EE 36%, #F24E1E 72%, #F59E0B 100%);
+  --bg-gradient:
+    radial-gradient(circle at 85% 15%, rgba(242, 78, 30, 0.24), transparent 44%),
+    radial-gradient(circle at 15% 50%, rgba(29, 158, 74, 0.14), transparent 44%),
+    radial-gradient(circle at 82% 86%, rgba(245, 158, 11, 0.12), transparent 46%),
+    linear-gradient(135deg, #0E0E10 0%, #1D1310 52%, #43170B 100%);
+
+  --glass-shadow:
+    inset 0 1.5px 1px rgba(255, 255, 255, 0.14),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.35),
+    0 14px 36px rgba(0, 0, 0, 0.42);
+  --glass-shadow-hover:
+    inset 0 2px 2px rgba(255, 255, 255, 0.22),
+    inset 0 -1px 1px rgba(0, 0, 0, 0.35),
+    0 20px 44px rgba(0, 0, 0, 0.55);
+
+  --nav-bg: rgba(14, 14, 16, 0.76);
+  --pill-bg: rgba(255, 255, 255, 0.08);
+  --pill-border: rgba(244, 243, 238, 0.2);
+  --track-bg: rgba(255, 255, 255, 0.12);
 }
 
 * {
@@ -24,127 +96,153 @@
   box-sizing: border-box;
 }
 
+html {
+  scroll-behavior: smooth;
+}
+
 body {
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
-  background-color: var(--bg-color);
-  background-image: 
-    radial-gradient(ellipse at 20% 50%, rgba(124, 58, 237, 0.08) 0%, transparent 50%), 
-    radial-gradient(ellipse at 80% 20%, rgba(6, 182, 212, 0.06) 0%, transparent 50%), 
-    radial-gradient(ellipse at 50% 80%, rgba(244, 114, 182, 0.05) 0%, transparent 50%);
+  font-family: var(--font-sans);
+  background-color: var(--surface);
+  background-image: var(--bg-gradient);
+  background-attachment: fixed;
   color: var(--text-primary);
   min-height: 100vh;
   overflow-x: hidden;
   line-height: 1.6;
+  transition: background-color 0.3s ease, color 0.3s ease;
 }
 
-/* Glass Utilities */
-.glass {
-  background: var(--glass-bg);
-  backdrop-filter: blur(40px) saturate(180%);
-  -webkit-backdrop-filter: blur(40px) saturate(180%);
-  border: 1px solid var(--glass-border);
-  border-radius: var(--glass-radius);
+/* VeloBrowser Studio Glass Surface */
+.velo-glass {
+  background: var(--card-surface);
+  backdrop-filter: blur(24px) saturate(170%);
+  -webkit-backdrop-filter: blur(24px) saturate(170%);
+  border: 1.5px solid var(--border-col);
+  border-radius: 16px;
   box-shadow: var(--glass-shadow);
   position: relative;
   overflow: hidden;
+  transition: transform 0.24s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.24s ease, border-color 0.2s ease, background 0.2s ease;
 }
 
-.glass::before {
+.velo-glass::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 50%;
-  background: var(--glass-highlight);
+  inset: 0;
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.32) 0%, rgba(255, 255, 255, 0.06) 36%, transparent 60%);
   pointer-events: none;
-  z-index: 1;
 }
 
-.glass-card {
-  background: rgba(255, 255, 255, 0.03);
-  backdrop-filter: blur(20px) saturate(180%);
-  -webkit-backdrop-filter: blur(20px) saturate(180%);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 16px;
-  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.05);
-  position: relative;
-}
-
-.glass-card::before {
-  content: '';
-  position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  height: 40%;
-  background: linear-gradient(180deg, rgba(255, 255, 255, 0.05) 0%, transparent 100%);
-  pointer-events: none;
-  border-radius: 16px 16px 0 0;
-}
-
-.glass-subtle {
-  background: rgba(255, 255, 255, 0.02);
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-  border: 1px solid rgba(255, 255, 255, 0.05);
-  border-radius: 8px;
+[data-theme="noir"] .velo-glass::before {
+  background: linear-gradient(125deg, rgba(255, 255, 255, 0.12) 0%, rgba(255, 255, 255, 0.03) 36%, transparent 60%);
 }
 
 /* Layout Utilities */
 .container {
   max-width: 1200px;
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 24px;
 }
 
 .section {
-  padding: 6rem 0;
+  padding: 88px 0;
   position: relative;
 }
 
-.section-title {
-  font-size: 2.5rem;
+.section-header {
+  margin-bottom: 40px;
+}
+
+.section-kicker {
+  font-size: 11px;
   font-weight: 700;
-  margin-bottom: 1rem;
-  text-align: center;
+  letter-spacing: 0.09em;
+  text-transform: uppercase;
+  color: var(--highlight);
+  margin-bottom: 8px;
 }
 
-.section-subtitle {
-  font-size: 1.125rem;
-  color: var(--text-secondary);
-  text-align: center;
-  max-width: 600px;
-  margin: 0 auto 4rem;
-}
-
-/* Text Utilities */
-.gradient-text {
-  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
+.section-title,
+.section-header .title {
+  font-family: var(--font-display);
+  font-size: clamp(2.1rem, 4.5vw, 3.2rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  text-transform: uppercase;
+  line-height: 0.96;
+  background: var(--wordmark-gradient);
   -webkit-background-clip: text;
   background-clip: text;
-  color: transparent;
+  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);
+}
+
+.section-subtitle,
+.section-header .subtitle {
+  font-size: 14px;
+  color: var(--text-muted);
+  margin-top: 8px;
+  letter-spacing: 0.02em;
+}
+
+.gradient-text {
+  background: var(--wordmark-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  color: var(--text-primary);
   display: inline-block;
 }
 
-.gradient-border {
-  position: relative;
-  border-radius: inherit;
+/* VeloBrowser Studio Buttons */
+.btn-velo-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  background: linear-gradient(135deg, #111111 0%, var(--highlight) 100%);
+  color: #F4F3EE;
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, opacity 0.16s ease;
 }
 
-.gradient-border::after {
-  content: '';
-  position: absolute;
-  inset: -2px;
-  border-radius: inherit;
-  background: linear-gradient(135deg, var(--accent-purple), var(--accent-cyan));
-  z-index: -1;
-  opacity: 0.5;
-  transition: opacity 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+.btn-velo-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 26px rgba(242, 78, 30, 0.28);
 }
 
-.glow {
-  box-shadow: 0 0 20px rgba(124, 58, 237, 0.3);
+.btn-velo-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 22px;
+  border-radius: 4px;
+  border: 1.5px solid var(--border-strong);
+  background: var(--input-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: var(--text-primary);
+  font-size: 11.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  cursor: pointer;
+  transition: transform 0.16s ease, border-color 0.16s ease, background 0.16s ease;
+}
+
+.btn-velo-outline:hover {
+  border-color: var(--highlight);
+  transform: translateY(-2px);
 }
 
 /* Scrollbar */
@@ -153,27 +251,24 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: #0a0a16;
+  background: var(--surface);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: rgba(255, 255, 255, 0.1);
+  background: var(--border-col);
   border-radius: 5px;
-  border: 2px solid #0a0a16;
+  border: 2px solid var(--surface);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: rgba(255, 255, 255, 0.2);
+  background: var(--highlight);
 }
 
 @media (max-width: 768px) {
   .section {
-    padding: 4rem 0;
+    padding: 56px 0;
   }
   .container {
-    padding: 0 1rem;
-  }
-  .section-title {
-    font-size: 2rem;
+    padding: 0 16px;
   }
 }

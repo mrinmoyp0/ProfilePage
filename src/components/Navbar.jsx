@@ -2,31 +2,27 @@ import React, { useRef, useState, useEffect } from 'react';
 import gsap from 'gsap';
 import './Navbar.css';
 
-const Navbar = () => {
+const Navbar = ({ theme, onToggleTheme }) => {
   const navRef = useRef(null);
   const [isOpen, setIsOpen] = useState(false);
   const [lastScrollY, setLastScrollY] = useState(0);
 
   useEffect(() => {
-    // Initial slide down animation
-    gsap.fromTo(navRef.current, 
-      { y: -100, opacity: 0 }, 
-      { y: 0, opacity: 1, duration: 1, ease: 'power3.out' }
+    gsap.fromTo(
+      navRef.current,
+      { y: -80, opacity: 0 },
+      { y: 0, opacity: 1, duration: 0.7, ease: 'power3.out' }
     );
   }, []);
 
   useEffect(() => {
     const handleScroll = () => {
       const currentScrollY = window.scrollY;
-      
-      if (currentScrollY > lastScrollY && currentScrollY > 100) {
-        // Scrolling down
-        gsap.to(navRef.current, { y: -100, duration: 0.3, ease: 'power2.inOut' });
+      if (currentScrollY > lastScrollY && currentScrollY > 120) {
+        gsap.to(navRef.current, { y: -100, duration: 0.25, ease: 'power2.inOut' });
       } else {
-        // Scrolling up
-        gsap.to(navRef.current, { y: 0, duration: 0.3, ease: 'power2.inOut' });
+        gsap.to(navRef.current, { y: 0, duration: 0.25, ease: 'power2.inOut' });
       }
-      
       setLastScrollY(currentScrollY);
     };
 
@@ -34,14 +30,10 @@ const Navbar = () => {
     return () => window.removeEventListener('scroll', handleScroll);
   }, [lastScrollY]);
 
-  const toggleMenu = () => {
-    setIsOpen(!isOpen);
-  };
-
   const navLinks = [
+    { name: 'Projects', href: '#projects' },
     { name: 'About', href: '#about' },
     { name: 'Experience', href: '#experience' },
-    { name: 'Projects', href: '#projects' },
     { name: 'Publications', href: '#publications' },
     { name: 'Skills', href: '#skills' },
     { name: 'Contact', href: '#contact' },
@@ -50,10 +42,11 @@ const Navbar = () => {
   return (
     <nav className="navbar" ref={navRef}>
       <div className="navbar-container">
-        <a href="#" className="navbar-logo">
-          MP
+        <a href="#hero" className="navbar-logo">
+          <span className="logo-dot" />
+          <span>[ MRINMOY STUDIO ]</span>
         </a>
-        
+
         <div className={`navbar-menu ${isOpen ? 'is-open' : ''}`}>
           <ul className="navbar-links">
             {navLinks.map((link) => (
@@ -64,9 +57,32 @@ const Navbar = () => {
               </li>
             ))}
           </ul>
+
+          <div className="navbar-actions">
+            <a
+              href="https://github.com/mrinmoyp0"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="nav-pill-btn"
+            >
+              GitHub ↗
+            </a>
+            <button
+              type="button"
+              className="nav-pill-btn theme-btn"
+              onClick={onToggleTheme}
+              title="Switch VeloBrowser Theme"
+            >
+              {theme === 'bone' ? '● Noir' : '○ Bone'}
+            </button>
+          </div>
         </div>
-        
-        <button className={`navbar-toggle ${isOpen ? 'is-active' : ''}`} onClick={toggleMenu} aria-label="Toggle menu">
+
+        <button
+          className={`navbar-toggle ${isOpen ? 'is-active' : ''}`}
+          onClick={() => setIsOpen(!isOpen)}
+          aria-label="Toggle menu"
+        >
           <span className="hamburger-line"></span>
           <span className="hamburger-line"></span>
           <span className="hamburger-line"></span>
